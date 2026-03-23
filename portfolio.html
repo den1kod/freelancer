@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - FreelancerPro</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+.portfolio-main {
+    background: linear-gradient(135deg, #87CEEB, #4169E1);
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 32px;
+    margin-top: 60px;
+    color: white;
+}
+
+.portfolio-main h1 {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.portfolio-main p {
+    font-size: 24px;
+    max-width: 600px;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+    max-width: 1100px;
+    margin: 3rem auto;
+    padding: 0 16px;
+}
+
+.portfolio-kartica {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.portfolio-kartica:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.portfolio-kartica img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.portfolio-kartica-content {
+    padding: 24px;
+}
+
+.portfolio-kartica h3 {
+    color: #004080;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+}
+
+.portfolio-kartica p {
+    color: #666;
+    margin-bottom: 16px;
+}
+
+.portfolio-link {
+    display: inline-block;
+    background: #4169E1;
+    color: white;
+    padding: 0.7rem 24px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.portfolio-link:hover {
+    background: #004080;
+}
+</style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">FreelancerPro</div>
+        <ul class="nav-linkovi">
+            <li><a href="index.html">Početna</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <section class="portfolio-main">
+        <h1>Moji Najbolji Projekti</h1>
+        <p>Pogledajte kvalitetan rad koji sam uradio za klijente iz cijele regije. Svaki projekt je prilagođen specifičnim potrebama.</p>
+    </section>
+
+    <section>
+        <div class="portfolio-grid">
+            <div class="portfolio-kartica">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250&q=80" alt="Restoran web">
+                <div class="portfolio-kartica-content">
+                    <h3>Restoran Bella Italia</h3>
+                    <p>Kompletna responsive web stranica sa online rezervacijama, interaktivnim menijem i galerijom. HTML5, CSS3, JavaScript + Bootstrap.</p>
+                </div>
+            </div>
+
+            <div class="portfolio-kartica">
+                <img src="https://media.istockphoto.com/id/1208720771/photo/branding-matters.jpg?s=2048x2048&w=is&k=20&c=27c3rnol_aQBu3F-nPAySfQ5AkC8mZMC9VoUaFwIlJw=" alt="Logo dizajn">
+                <div class="portfolio-kartica-content">
+                    <h3>TechStartup Logo</h3>
+                    <p>Kompletan vizuelni identitet sa 5 varijanti loga, boja paletom i fontovima. Adobe Illustrator, Figma vektorski dizajn.</p>
+                </div>
+            </div>
+
+            <div class="portfolio-kartica">
+                <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=250&q=80" alt="Marketing">
+                <div class="portfolio-kartica-content">
+                    <h3>Social Media Kampanja</h3>
+                    <p>3-mjesečna Instagram & Facebook kampanja sa 127% povećanjem prodaje. Google Analytics, Meta Business Suite, Canva Ads.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<script>
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('.navbar');
+        const linkovi = document.querySelectorAll('.nav-linkovi a');
+        const logo = document.querySelector('.logo');
+        
+        if (window.scrollY > 50) {
+            nav.style.backgroundColor = '#002040';
+            nav.style.boxShadow = '0 4px 15px rgba(0,0,0,0.3)';
+            logo.style.color = '#ffffff';
+            linkovi.forEach(link => link.style.color = '#ffffff');
+            nav.style.transition = 'all 0.4s ease';
+        }
+    });
+
+    const kartice = document.querySelectorAll('.portfolio-kartica');
+
+    kartice.forEach(kartica => {
+        kartica.addEventListener('click', () => {
+            const naslov = kartica.querySelector('h3').innerText;
+            alert('Pregledate projekt: ' + naslov);
+        });
+
+        kartica.addEventListener('mouseenter', () => {
+            kartica.style.cursor = 'pointer';
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        console.log("Stranica je spremna.");
+    });
+</script>
+</body>
+</html>
